@@ -1,0 +1,55 @@
+@bot.command()
+async def vermelho(ctx):
+    await ctx.send(f'Lixeira vermelha usada para descartar plasticos.')
+
+@bot.command()
+async def verde(ctx):
+    await ctx.send(f'Lixeira verde usada para descartar vidros.')
+
+@bot.command()
+async def azul(ctx):
+    await ctx.send(f'Lixeira azul usada para descartar papel e papelão.')
+@bot.command()
+async def amarelo(ctx):
+    await ctx.send(f'Lixeira amarela usada para descartar metal.')
+@bot.command()
+async def preto(ctx):
+    await ctx.send(f'Lixeira preta usada para descartar madeira.')
+@bot.command()
+async def cinza(ctx):
+    await ctx.send(f'Lixeira cinza usada para descartar rejeitos não reciclaveis.')
+@bot.command()
+async def marrom(ctx):
+    await ctx.send(f'Lixeira marrom usada para descartar resíduos orgânicos.')
+@bot.command()
+async def branco(ctx):
+    await ctx.send(f'Lixeira branca usada para descartar resíduos de serviços de saúde.')
+
+@bot.command()
+async def reciclavel(ctx):
+
+    ciclo_reciclavel = os.listdir('ciclo')
+    img_reciclavel = random.choice(ciclo_reciclavel)
+    with open(f'ciclo/{img_reciclavel}', 'rb') as f:
+        #Vamos armazenar o arquivo convertido da biblioteca do Discord nesta variável!
+        picture = discord.File(f)
+    # Podemos então enviar esse arquivo como um parâmetro
+    await ctx.send(file=picture)
+
+@bot.command()
+async def grafico(ctx):
+
+    grafico_reciclavel = os.listdir('grafico')
+    img_grafico = random.choice(grafico_reciclavel)
+    with open(f'grafico/{img_grafico}', 'rb') as f:
+        #Vamos armazenar o arquivo convertido da biblioteca do Discord nesta variável!
+        picture = discord.File(f)
+    # Podemos então enviar esse arquivo como um parâmetro
+    await ctx.send(file=picture)
+@bot.command()
+async def previnir(ctx):
+    await ctx.send(f'-Correta destinação de resíduos: Evitar o descarte inadequado de resíduos sólidos e a poluição do solo.')
+    await ctx.send(f'-Uso consciente de recursos naturais: Reduzir o consumo de produtos nocivos ao meio ambiente.')
+    await ctx.send(f'-Investimento em tecnologias: Utilizar sistemas de tratamento de água e esgoto que minimizem os impactos ambientais.')
+    await ctx.send(f'-Educação ambiental: Conscientizar a população sobre a importância de preservar o meio ambiente e os recursos naturais.')
+    await ctx.send(f'-Fiscalização e punição: Controlar e punir aqueles que desrespeitam as leis ambientais e contribuem para a contaminação do solo e da água.')
